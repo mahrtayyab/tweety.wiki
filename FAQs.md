@@ -24,3 +24,17 @@ Twitter after Elon takeover has added many restrictions to whole platform. Some 
 
 ## Access the original Request JSON Response
 By Default Tweety returns parsed object , but if you want to access the Original Response received from Twitter use the `._raw` attribute.
+
+## Proxy Support
+`Twitter` class accepts optional argument `proxy` which can be a `dict` or `tweety.types.Proxy`
+
+``` python
+
+from tweety import Twitter
+from tweety.types import Proxy, PROXY_TYPE_HTTP
+
+proxy = Proxy(host="127.0.0.1", port=8080, proxy_type=PROXY_TYPE_HTTP, username="username", password="password")
+
+client = Twitter("session", proxy=proxy)
+
+```
