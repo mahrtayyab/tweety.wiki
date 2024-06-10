@@ -17,7 +17,7 @@ If user2 is replying to user1 , the reply will only appear in list if user2 is a
 
 ## Twitter New Limits
 Twitter after Elon takeover has added many restrictions to whole platform. Some of them are: 
-1. Tweets of a User can be fetched of last 7-10 days only , for going beyond that use Search method
+1. Tweets of a User can be fetched of last 7-10 days only , for going beyond that use [Search](#advance-search) method
 2. Tweets of a User when accessing without logging in are by default sorted according to number of likes and we can get only one page
 3. Getting a tweet detail without logging in will not fetch any comments on that Tweet
 4. Every method has rate limit as low as 50 requests per 15 minutes
