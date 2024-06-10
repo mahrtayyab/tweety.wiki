@@ -37,4 +37,23 @@ proxy = Proxy(host="127.0.0.1", port=8080, proxy_type=PROXY_TYPE_HTTP, username=
 
 client = Twitter("session", proxy=proxy)
 
+# If the SSL certificate verification is failing 
+
+client = Twitter("session", proxy=proxy, verify=False)
+
+```
+
+## Creating Tweet Thread
+In order to create a thread you need to reply to previous tweet with `batch_compose` argument set to `True`
+
+``` python
+
+# client is authenticated instance of `Twitter` class
+
+threads = ["Thread 1", "2 Thread", "Three Thread"]
+reply_to = None
+for thread in threads:
+    tweet = client.create_tweet(thread, batch_compose=True, reply_to=reply_to)
+    print(f"{tweet = }")
+    reply_to = tweet.id
 ```
