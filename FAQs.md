@@ -93,3 +93,22 @@ search_results = client.search("github (from:kharltayyab OR from:elonmusk) (to:r
 ```
 More about [advance search](https://x.com/search-advanced)
 
+## Captcha Support
+
+Right now tweety supports three captcha solver services
+- Anticaptcha
+- Capsolver
+- 2Capthca
+
+```
+from tweety.captcha import TwoCaptcha
+from tweety import Twitter
+from tweety.session import MemorySession
+
+proxy - ...
+
+captcha = TwoCaptcha(api_key)
+
+client = Twitter(MemorySession(), proxy=proxy, captcha_solver=captcha)
+```
+
