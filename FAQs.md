@@ -29,7 +29,7 @@ By Default Tweety returns parsed object , but if you want to access the Original
 > `get_raw()` method is only available with DataTypes who has parent Class of `_TwType`.
 
 ## Proxy Support
-`Twitter` class accepts optional argument `proxy` which can be a `dict` or `tweety.types.Proxy`
+`Twitter` class accepts optional argument `proxy` which can be a `str` or `tweety.types.Proxy`
 
 ``` python
 
@@ -38,11 +38,11 @@ from tweety.types import Proxy, PROXY_TYPE_HTTP
 
 proxy = Proxy(host="127.0.0.1", port=8080, proxy_type=PROXY_TYPE_HTTP, username="username", password="password")
 
-client = Twitter("session", proxy=proxy)
+client = TwitterAsync("session", proxy=proxy)
 
 # If the SSL certificate verification is failing 
 
-client = Twitter("session", proxy=proxy, verify=False)
+client = TwitterAsync("session", proxy=proxy, verify=False)
 
 ```
 
@@ -51,12 +51,12 @@ In order to create a thread you need to reply to previous tweet with `batch_comp
 
 ``` python
 
-# client is authenticated instance of `Twitter` class
+# client is authenticated instance of `TwitterAsync` class
 
 threads = ["Thread 1", "2 Thread", "Three Thread"]
 reply_to = None
 for thread in threads:
-    tweet = client.create_tweet(thread, batch_compose=True, reply_to=reply_to)
+    tweet = await client.create_tweet(thread, batch_compose=True, reply_to=reply_to)
     reply_to = tweet.id
 ```
 
@@ -65,10 +65,10 @@ If you don't want to create a session on disk, you can create it in memory only 
 
 ``` python
 from tweety.session import MemorySession
-from tweety import Twitter
+from tweety import TwitterAsync
 
-client = Twitter(MemorySession()) # Session will be stored in Memory instead of Disk
-client.load_auth_token(...)
+client = TwitterAsync(MemorySession()) # Session will be stored in Memory instead of Disk
+await client.load_auth_token(...)
 
 print(client.me)
 ```
@@ -78,37 +78,18 @@ Twitter has advance search feature using which you can filter out the search res
 > ### Filtering Date
 ``` python
 # assuming `client` is authenticated instance of `Twitter`
-search_results = client.search("github until:2023-05-01 since:2022-05-01")
+search_results = await client.search("github until:2023-05-01 since:2022-05-01")
 ```
 > ### Interactions Filtering
 
 ``` python
-search_results = client.search("github min_replies:280 min_faves:280 min_retweets:280")
+search_results = await client.search("github min_replies:280 min_faves:280 min_retweets:280")
 ```
 
 > ### Filtering Users
 ``` python
-search_results = client.search("github (from:kharltayyab OR from:elonmusk) (to:reply_to OR to:reply_to2) (@mention OR @mention3 OR @23)")
+search_results = await client.search("github (from:kharltayyab OR from:elonmusk) (to:reply_to OR to:reply_to2) (@mention OR @mention3 OR @23)")
 
 ```
 More about [advance search](https://x.com/search-advanced)
-
-## Captcha Support
-
-Right now tweety supports three captcha solver services
-- Anticaptcha
-- Capsolver
-- 2Capthca
-
-```
-from tweety.captcha import TwoCaptcha
-from tweety import Twitter
-from tweety.session import MemorySession
-
-proxy - ...
-
-captcha = TwoCaptcha(api_key)
-
-client = Twitter(MemorySession(), proxy=proxy, captcha_solver=captcha)
-```
 
