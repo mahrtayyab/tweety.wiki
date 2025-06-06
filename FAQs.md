@@ -10,7 +10,7 @@ More about objects [here](https://mahrtayyab.github.io/tweety_docs/basic/twDataT
 ## Listen for New Tweets
 1. `Best method to check for new tweets is using List `
 2. `You can also fetch tweets from New Tweet Notification using get_tweet_notifications`
-3. I have a paid service [Tweethon](https://t.me/tweethon_bot), you can use it for getting new tweets almost instantly.
+3.  ~~I have a paid service [Tweethon](https://t.me/tweethon_bot), you can use it for getting new tweets almost instantly.~~ Temporarily Down.
 
 > [!NOTE] 
 > Replies are only become part of list when both users involved in that reply are member of that list.
